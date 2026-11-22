@@ -16,6 +16,10 @@ host_port    = 8080
 
 Run `terraform -chdir=terraform init` from the root of the checkout.
 
+## Run the mocked tests
+
+Use Terraform 1.7 or later to run the deployment and rollback tests, which use `mock_provider`. After initialising from the repository root, run `terraform -chdir=terraform test`.
+
 ## Build and deploy a release
 
 From the root of the checkout, build only from a clean, reviewed revision. Keep a separate source checkout for builds if the release source differs from the stable Terraform checkout.
