@@ -11,6 +11,10 @@ We have a small HTML service desk page packaged with Nginx in Docker. GitHub Act
 - [Merge commit](https://github.com/qbaman/evolving-ltd-devops/commit/4872d7a724c246fd4b6747b607576c05f7aa6070).
 - [Original successful job log](https://github.com/qbaman/evolving-ltd-devops/actions/runs/43489321880/job/132105968860) and [original screenshot](checkpoint-2-run-1.jpg). These record the earlier demo run.
 
+## Status update — 23 November 2026
+
+[PR #9](https://github.com/qbaman/evolving-ltd-devops/pull/9) and [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10) are merged into main. The support guidance check, Docker smoke test and notification retry test passed on their PRs. The shared-host plan and apply, second-machine HTTP verification, receiver evidence and live deployment, alert and rollback timings remain pending in issues #3 and #4. The 16 November section above records the checkpoint snapshot.
+
 ## My checkpoint walkthrough
 
 1. Open the [team board](https://github.com/users/qbaman/projects/1/views/1) and explain the current owners, completed demo and remaining tasks.
@@ -19,13 +23,13 @@ We have a small HTML service desk page packaged with Nginx in Docker. GitHub Act
 4. Show Dockerfile: Nginx serves the HTML page inside the container.
 5. Show .github/workflows/checkpoint.yml: build, start, check HTTP 200 and the heading, show logs on failure, then clean up.
 6. Open the passing run and explain how the check provides feedback on a proposed change.
-7. Explain the remaining host, Terraform, monitoring and rollback work and the measurements below.
+7. Explain the merged deployment and monitoring implementation, the outstanding shared-host drill and the measurements below.
 
 Rehearsal is still to be recorded in [issue #2](https://github.com/qbaman/evolving-ltd-devops/issues/2). These notes do not claim the walkthrough has already been rehearsed.
 
 ## Contributions and current ownership
 
-My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Terraform implementation and provisioning evidence have not yet been pushed to the repository at the time of this update.
+My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Esrom’s Terraform-managed Docker deployment, monitoring and rollback implementation is now merged in [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10). Shared-host provisioning and deployment evidence still needs to be collected.
 
 | Work | Current owner | Reviewer |
 | --- | --- | --- |
@@ -34,13 +38,13 @@ My commits in PR #1 contain the demo, workflow and evidence notes. I also mainta
 | [Service desk and HTTP check](https://github.com/qbaman/evolving-ltd-devops/issues/5) | Aman, taking over the planned Lucas task | Esrom |
 | [Uptime check and rollback](https://github.com/qbaman/evolving-ltd-devops/issues/4) | Esrom, taking over the planned Titas task | Aman |
 
-Further contributions from Lucas and Titas need an agreed task and linked evidence. Each member needs to review a colleague's technical work. Aman still needs to complete his review when a colleague's implementation is available; Esrom's approval of Aman's PR does not fulfil Aman's own review requirement.
+Further contributions from Lucas and Titas need an agreed task and linked evidence. Each member needs to review a colleague's technical work. I reviewed PRs #6 and #7, then [approved the consolidated implementation in PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10#pullrequestreview-6020647699) after the fixes and Terraform test-version documentation were added.
 
 Start new task branches from the updated main branch and open PRs back to main. Existing branches should incorporate the merged baseline before work that depends on the demo. Link each PR and test result to its issue and update the board as work progresses.
 
 ## Response to Viva 1 feedback and next increment
 
-The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform is planned for provisioning the test infrastructure. Terraform is not implemented yet.
+The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform now manages the Docker service on the agreed host through the implementation merged in PR #10. Host allocation and the live plan, apply and verification remain outstanding.
 
 The next priority is agreeing a shared test host. The university Ubuntu VM is a candidate, but we still need to confirm how it is provided, team access and what infrastructure Terraform can manage. An existing VM alone is not evidence of Terraform provisioning. One shared host can support the team; each member does not need their own local VM.
 
