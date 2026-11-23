@@ -13,7 +13,7 @@ We have a small HTML service desk page packaged with Nginx in Docker. GitHub Act
 
 ## Status update — 23 November 2026
 
-[PR #9](https://github.com/qbaman/evolving-ltd-devops/pull/9) and [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10) are merged into main. The support guidance check, Docker smoke test and notification retry test passed on their PRs. The shared-host plan and apply, second-machine HTTP verification, receiver evidence and live deployment, alert and rollback timings remain pending in issues #3 and #4. The 16 November section above records the checkpoint snapshot.
+[PR #9](https://github.com/qbaman/evolving-ltd-devops/pull/9) and [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10) are merged into main. The support guidance check, Docker smoke test and notification retry test passed on their PRs. Esrom has confirmed that the test host is the CMP6237 Ubuntu Golden Image running in VMware Workstation. He reports a successful Terraform deployment and verification of HTTP 200 OK and the expected service desk heading from his Windows host. He will link the supporting deployment evidence in [issue #3](https://github.com/qbaman/evolving-ltd-devops/issues/3). The live alert and rollback drill and measured timings remain pending in [issue #4](https://github.com/qbaman/evolving-ltd-devops/issues/4). The 16 November section above records the checkpoint snapshot.
 
 ## My checkpoint walkthrough
 
@@ -29,7 +29,7 @@ Rehearsal is still to be recorded in [issue #2](https://github.com/qbaman/evolvi
 
 ## Contributions and current ownership
 
-My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Esrom’s Terraform-managed Docker deployment, monitoring and rollback implementation is now merged in [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10). Shared-host provisioning and deployment evidence still needs to be collected.
+My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Esrom’s Terraform-managed Docker deployment, monitoring and rollback implementation is now merged in [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10). Esrom has reported the successful host deployment and Windows-host HTTP check. The supporting evidence is awaiting a link in issue #3.
 
 | Work | Current owner | Reviewer |
 | --- | --- | --- |
@@ -44,11 +44,11 @@ Start new task branches from the updated main branch and open PRs back to main. 
 
 ## Response to Viva 1 feedback and next increment
 
-The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform now manages the Docker service on the agreed host through the implementation merged in PR #10. Host allocation and the live plan, apply and verification remain outstanding.
+The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform now manages the Docker service on the agreed host through the implementation merged in PR #10. Esrom has confirmed the host and reported a successful Terraform apply and HTTP verification from his Windows host, with evidence to be linked in issue #3.
 
-The next priority is agreeing a shared test host. The university Ubuntu VM is a candidate, but we still need to confirm how it is provided, team access and what infrastructure Terraform can manage. An existing VM alone is not evidence of Terraform provisioning. One shared host can support the team; each member does not need their own local VM.
+The confirmed test host is the CMP6237 Ubuntu Golden Image running in VMware Workstation. Terraform manages the Docker service on this existing VM. Esrom verified access from his Windows host. We still need to record team access arrangements and link the Terraform apply and HTTP verification evidence in issue #3.
 
-After the host is ready, connect the tested application to a repeatable deployment process, then add monitoring and rehearse recovery. Live alerting and rollback in issue #4 depend on the host in issue #3. Hosting access and the small number of active contributors remain delivery risks; task ownership and outstanding work are recorded above.
+The next technical priority is the live alert and rollback drill in issue #4. Record receiver delivery, recovery to the exact known-good image at the same URL, and actual deployment, alert and recovery timings. Team access and the small number of active contributors remain delivery risks. Task ownership and outstanding work are recorded above.
 
 ## What I want to measure for Viva 2
 
