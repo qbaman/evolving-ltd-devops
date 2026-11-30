@@ -75,3 +75,22 @@ Submission is Friday 4 December 2026 at 15:00. Each person submits their initial
 - [ ] Each member submits the required files before the Moodle cutoff.
 
 For both testing tasks, record the starting commit, expected/actual outcome and links to failed/passing runs. Keep the complete webpage in the final diff. The live VM alert/rollback work stays with Esrom; Titas’s new work concerns webpage test verification. The board remains Todo until each testing owner starts, then In Progress, In Review and Done after review and merge.
+
+## Live drill results for Viva 2 — 30 November 2026
+
+[Esrom’s drill summary](https://github.com/qbaman/evolving-ltd-devops/issues/4#issuecomment-7277201064) and [my evidence review](https://github.com/qbaman/evolving-ltd-devops/issues/4#issuecomment-7277433096). All times below are UTC on 30 November. The environment is the VMware Ubuntu test VM and the service port is 8081.
+
+| Event | Time | Evidence status |
+| --- | --- | --- |
+| Candidate container stopped | 11:22:28 | Reported by Esrom; timestamped command/log attachment pending |
+| Rollback plan started | 11:22:39 | Reported by Esrom; Terraform command/apply output attachment pending |
+| Outage alert received | 11:22:50 | Independently checked at the receiver: DOWN / URLError, request 32948c18-7420-4da4-b192-843351d28bfa |
+| Monitor detected HTTP 200 | 11:24:50 | Reported by Esrom; journal attachment pending |
+| Recovery alert received | 11:24:51 | Independently checked at the receiver: UP / HTTP 200, request 94bc7539-a4c6-4a68-8763-22dffcd9707f |
+| Windows HTTP recovery check | 11:25:33 | Reported by Esrom; response attachment pending |
+
+The reported outage-to-alert delay is 22 seconds (target within 5 minutes). The reported rollback-start-to-Windows-verification duration is 2 minutes 54 seconds (target under 10 minutes). Both calculations are correct for the reported timestamps. Receiver delivery and message order were independently verified; the receiver alone does not prove which image Terraform restored or the earlier stop/rollback command times.
+
+Before closing #4, link the timestamped stop/rollback commands and Terraform apply, the monitor journal, the final Windows HTTP response, and Docker inspection showing the full retained and running image IDs match. Identify candidate/known-good commits and images. Esrom currently gives only the known-good image prefix `sha256:14903fcf…`. Do not claim an independently verified exact-image rollback until that evidence is attached. Initial deployment duration is still a separate measurement.
+
+Presentation material: use the confirmed DOWN/UP receipt sequence on the monitoring slide and the reported 22-second / 2-minute-54-second results on the results slide, with the evidence status stated accurately. Saved receiver screenshots are retained in the local project evidence folder `evidence/viva2-2026-11-30/` for preparation; they are not repository attachments. Preserve receiver evidence before the temporary inbox expires and omit its private URL from public slides/screenshots.
