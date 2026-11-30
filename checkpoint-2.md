@@ -29,24 +29,26 @@ Rehearsal is still to be recorded in [issue #2](https://github.com/qbaman/evolvi
 
 ## Contributions and current ownership
 
-My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Esrom’s Terraform-managed Docker deployment, monitoring and rollback implementation is now merged in [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10). Esrom has reported the successful host deployment and Windows-host HTTP check. The supporting evidence is awaiting a link in issue #3.
+My commits in PR #1 contain the demo, workflow and evidence notes. I also maintain the backlog and delivery evidence. Esrom completed the technical review linked above. Esrom’s Terraform-managed Docker deployment, monitoring and rollback implementation is now merged in [PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10). Esrom has reported the successful host deployment and Windows-host HTTP check. Esrom posted [deployment and restart verification evidence](https://github.com/qbaman/evolving-ltd-devops/issues/3#issuecomment-7275789889) on 30 November. This records Terraform state, container status and a Windows-to-VM HTTP check; it does not establish access from another teammate’s laptop.
 
 | Work | Current owner | Reviewer |
 | --- | --- | --- |
 | [Checkpoint walkthrough and acceptance evidence](https://github.com/qbaman/evolving-ltd-devops/issues/2) | Aman | Esrom |
 | [Test host and Terraform](https://github.com/qbaman/evolving-ltd-devops/issues/3) | Esrom | Aman |
 | [Service desk and HTTP check](https://github.com/qbaman/evolving-ltd-devops/issues/5) | Aman, taking over the planned Lucas task | Esrom |
-| [Uptime check and rollback](https://github.com/qbaman/evolving-ltd-devops/issues/4) | Esrom, taking over the planned Titas task | Aman |
+| [Uptime check and rollback](https://github.com/qbaman/evolving-ltd-devops/issues/4) | Esrom | Aman |
+| [Implement three served-page guidance checks](https://github.com/qbaman/evolving-ltd-devops/issues/12) | Usman (`usmanfa1sal`) | Titas verifies; Aman gives final review |
+| [Failure/restoration test evidence](https://github.com/qbaman/evolving-ltd-devops/issues/13) | Titas (`Icarus505`) | Aman |
 
-Further contributions from Lucas and Titas need an agreed task and linked evidence. Each member needs to review a colleague's technical work. I reviewed PRs #6 and #7, then [approved the consolidated implementation in PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10#pullrequestreview-6020647699) after the fixes and Terraform test-version documentation were added.
+Usman and Titas now share the webpage testing task: Usman implements the checks in #12; Titas independently demonstrates a missing-content failure and restored passing run, documents the evidence in #13 and reviews Usman’s PR. These are assigned responsibilities, not completed contributions. Further contributions from Lucas still need an agreed task and linked evidence. Each member needs to review a colleague's technical work. I reviewed PRs #6 and #7, then [approved the consolidated implementation in PR #10](https://github.com/qbaman/evolving-ltd-devops/pull/10#pullrequestreview-6020647699) after the fixes and Terraform test-version documentation were added.
 
 Start new task branches from the updated main branch and open PRs back to main. Existing branches should incorporate the merged baseline before work that depends on the demo. Link each PR and test result to its issue and update the board as work progresses.
 
 ## Response to Viva 1 feedback and next increment
 
-The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform now manages the Docker service on the agreed host through the implementation merged in PR #10. Esrom has confirmed the host and reported a successful Terraform apply and HTTP verification from his Windows host, with evidence to be linked in issue #3.
+The reported verbal feedback was to make our tooling clearer. GitHub Actions runs the automated workflow; Docker packages and runs the page; Terraform now manages the Docker service on the agreed host through the implementation merged in PR #10. Esrom has confirmed the host and reported a successful Terraform apply and HTTP verification from his Windows host, with [evidence posted in issue #3](https://github.com/qbaman/evolving-ltd-devops/issues/3#issuecomment-7275789889).
 
-The confirmed test host is the CMP6237 Ubuntu Golden Image running in VMware Workstation. Terraform manages the Docker service on this existing VM. Esrom verified access from his Windows host. We still need to record team access arrangements and link the Terraform apply and HTTP verification evidence in issue #3.
+The confirmed test host is the CMP6237 Ubuntu Golden Image running in VMware Workstation. Terraform manages the Docker service on this existing VM. Esrom verified access from his Windows host. Deployment and HTTP verification evidence is now linked in issue #3. Team access arrangements and the final deployed commit/image should still be recorded.
 
 The next technical priority is the live alert and rollback drill in issue #4. Record receiver delivery, recovery to the exact known-good image at the same URL, and actual deployment, alert and recovery timings. Team access and the small number of active contributors remain delivery risks. Task ownership and outstanding work are recorded above.
 
@@ -60,3 +62,16 @@ These are planned acceptance tests, not achieved results:
 - Trace every test release to its image version, commit, PR, review and check result.
 
 Record the environment, image/commit, start and end timestamps, expected and actual outcome, and links to logs for each test. The temporary runner smoke test does not establish these persistent-host results.
+
+## Viva 2 close-out — 30 November 2026
+
+Submission is Friday 4 December 2026 at 15:00. Each person submits their initial presentation section, the agreed full team deck and the team presentation video. The lab also includes an in-person team presentation.
+
+- [ ] Esrom records the final deployed commit/image, live outage alert, rollback to the known-good image, recovery alert and actual timings in #3/#4.
+- [ ] Usman implements the three guidance checks in #12 and shares the PR/commit with Titas.
+- [ ] Titas records deliberate missing-guidance failure and restored passing evidence in #13, adds `test-evidence.md` and reviews Usman’s implementation.
+- [ ] Aman reviews the final test/evidence PRs and links them here after merge. Aim for review by Wednesday 2 December.
+- [ ] Aman and Esrom complete their slide sections, verify claims against evidence, rehearse and record the full presentation.
+- [ ] Each member submits the required files before the Moodle cutoff.
+
+For both testing tasks, record the starting commit, expected/actual outcome and links to failed/passing runs. Keep the complete webpage in the final diff. The live VM alert/rollback work stays with Esrom; Titas’s new work concerns webpage test verification. The board remains Todo until each testing owner starts, then In Progress, In Review and Done after review and merge.
