@@ -8,7 +8,7 @@
 
 ## The project
 
-Evolving Ltd is our case study for a staged DevOps rollout. We started with a small service desk page that we can build, run and check automatically. The deployment, monitoring and rollback implementation is merged. Deployment evidence is recorded in [issue #3](https://github.com/qbaman/evolving-ltd-devops/issues/3); the live alert and rollback drill and measured results are tracked in [issue #4](https://github.com/qbaman/evolving-ltd-devops/issues/4).
+Evolving Ltd is our case study for a staged DevOps rollout. We started with a small service desk page that we can build, run and check automatically. The deployment, monitoring and rollback implementation is merged. Usman's three served-page guidance checks are also merged in [PR #15](https://github.com/qbaman/evolving-ltd-devops/pull/15). Deployment evidence is recorded in [issue #3](https://github.com/qbaman/evolving-ltd-devops/issues/3); the live alert and rollback drill and measured results are tracked in [issue #4](https://github.com/qbaman/evolving-ltd-devops/issues/4).
 
 | Tool | Role in the project |
 | --- | --- |
@@ -18,7 +18,7 @@ Evolving Ltd is our case study for a staged DevOps rollout. We started with a sm
 
 ## Checkpoint 2 demo
 
-GitHub Actions builds and starts the Docker container on an Ubuntu runner. The smoke test checks that the page returns HTTP 200 and contains the expected service desk and support guidance headings. The runner removes the container when the job ends. [Successful workflow log](https://github.com/qbaman/evolving-ltd-devops/actions/runs/43489321880/job/132105968860)
+GitHub Actions builds and starts the Docker container on an Ubuntu runner. The smoke test checks HTTP 200, both headings and all three support guidance list items in the served page. It reports each missing item and fails the job when required guidance is absent. The runner removes the container when the job ends. The notification-retry test runs separately. [Passing main-branch run after PR #15](https://github.com/qbaman/evolving-ltd-devops/actions/runs/47465154356)
 
 To run the page locally with Docker, check out the latest `main`. Build and start the image from the repository root.
 
@@ -39,7 +39,7 @@ Use a name that describes the task, such as `infra/terraform-test-host` or `ops/
 
 The Actions smoke test uses a temporary runner. For the persistent test environment, see the [Terraform deployment guide](terraform/README.md) and the [monitoring, rollback and evidence runbook](ops/README.md).
 
-## Current owners and testing handoff — 30 November 2026
+## Current owners and testing handoff — 5 December 2026
 
 | Work | Owner | Review / evidence |
 | --- | --- | --- |
@@ -48,6 +48,6 @@ The Actions smoke test uses a temporary runner. For the persistent test environm
 | Implement all three served-page guidance checks ([#12](https://github.com/qbaman/evolving-ltd-devops/issues/12)) | Usman (`usmanfa1sal`) | Titas verifies; Aman gives final review |
 | Verify missing-content failure, restore the page and document results ([#13](https://github.com/qbaman/evolving-ltd-devops/issues/13)) | Titas (`Icarus505`) | Aman reviews the evidence PR |
 
-Usman and Titas share the testing task with distinct responsibilities. Usman supplies the implementation PR/commit; Titas uses his own branch to demonstrate a deliberate missing-guidance failure and a restored passing run, adds `test-evidence.md`, and reviews Usman’s PR. Coordinate branches and link both issues and test runs. The final diff must retain the complete webpage. Both tasks remain Todo until work starts; completion requires reviewed, merged PRs and linked evidence.
+I reviewed and merged Usman's implementation in [PR #15](https://github.com/qbaman/evolving-ltd-devops/pull/15) on 5 December. Both jobs passed again on `main` in [run 47465154356](https://github.com/qbaman/evolving-ltd-devops/actions/runs/47465154356). Titas still needs to use his own branch to demonstrate a missing-guidance failure and a restored passing run, add `test-evidence.md`, and record his review of the implementation in [#13](https://github.com/qbaman/evolving-ltd-devops/issues/13). The final diff must retain the complete webpage. [#12](https://github.com/qbaman/evolving-ltd-devops/issues/12) remains open until its linked independent-verification checklist is complete.
 
-Aim to have both halves ready for review by Wednesday 2 December. Viva 2 submissions are due Friday 4 December 2026 at 15:00. Each student submits their initial section, the agreed full deck and the team presentation video. [Evidence index and current limitations](checkpoint-2.md).
+Esrom closed the original test-host deployment in [#3](https://github.com/qbaman/evolving-ltd-devops/issues/3). The separate timed deployment of the final reviewed page and the candidate/known-good image-to-commit mapping are tracked in [#16](https://github.com/qbaman/evolving-ltd-devops/issues/16). The 30 November live drill and the screenshots attached on 2 December remain linked in [#4](https://github.com/qbaman/evolving-ltd-devops/issues/4). [Evidence index and current limitations](checkpoint-2.md).
