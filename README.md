@@ -60,3 +60,6 @@ The 30 November drill recorded an outage alert after **22 seconds** and Windows-
 The [TO DO board](https://github.com/users/qbaman/projects/1/views/1) separates **Done** from **Not planned**. The dated [checkpoint notes and evidence index](checkpoint-2.md) retain the earlier plan; use this final status and the issue close-out comments for the outcome.
 
 Esrom's later [design refresh PR #17](https://github.com/qbaman/evolving-ltd-devops/pull/17) passed its checks but was closed without merging on 9 December. The refresh is not part of the current `main` page.
+## New catch-up work — 10 December 2026
+
+Lucas (`lucas377374`) owns [#19: verify the README quick start and record a new-user setup report](https://github.com/qbaman/evolving-ltd-devops/issues/19). The task is **Todo** and is separate from the closed Viva 2 work above. Aman reviews the report and any small documentation fixes. Lucas should record the exact tested commit, setup results or blockers, page/link checks and evidence in `docs/lucas-setup-verification.md`, then open his own PR. The issue contains the full checklist and the route for checking CI evidence if Docker is unavailable. His repository invitation has been sent; he needs to accept it before pushing his branch.
