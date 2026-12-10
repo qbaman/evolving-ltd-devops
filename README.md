@@ -39,15 +39,24 @@ Use a name that describes the task, such as `infra/terraform-test-host` or `ops/
 
 The Actions smoke test uses a temporary runner. For the persistent test environment, see the [Terraform deployment guide](terraform/README.md) and the [monitoring, rollback and evidence runbook](ops/README.md).
 
-## Current owners and testing handoff — 5 December 2026
+## Final task status — 10 December 2026
 
-| Work | Owner | Review / evidence |
+The remaining issues were closed on 7 December. Completed work and cancelled follow-ups are recorded separately below; a closed issue does not mean every proposed check was achieved.
+
+| Work | Owner | Final result |
 | --- | --- | --- |
-| Walkthrough, final deck and evidence index ([#2](https://github.com/qbaman/evolving-ltd-devops/issues/2)) | Aman (`qbaman`) | Esrom |
-| VM deployment and live alert/rollback drill ([#3](https://github.com/qbaman/evolving-ltd-devops/issues/3), [#4](https://github.com/qbaman/evolving-ltd-devops/issues/4)) | Esrom (`Gomida05`) | Aman |
-| Implement all three served-page guidance checks ([#12](https://github.com/qbaman/evolving-ltd-devops/issues/12)) | Usman (`usmanfa1sal`) | Titas verifies; Aman gives final review |
-| Verify missing-content failure, restore the page and document results ([#13](https://github.com/qbaman/evolving-ltd-devops/issues/13)) | Titas (`Icarus505`) | Aman reviews the evidence PR |
+| Walkthrough, final deck and evidence index ([#2](https://github.com/qbaman/evolving-ltd-devops/issues/2)) | Aman (`qbaman`) | Completed; issue closed. |
+| Service desk guidance ([#5](https://github.com/qbaman/evolving-ltd-devops/issues/5)) | Aman (`qbaman`) | Completed in reviewed [PR #9](https://github.com/qbaman/evolving-ltd-devops/pull/9). |
+| Test-host deployment ([#3](https://github.com/qbaman/evolving-ltd-devops/issues/3)) | Esrom (`Gomida05`) | Completed; Terraform deployment and Windows HTTP 200 evidence linked. |
+| Live alert and rollback drill ([#4](https://github.com/qbaman/evolving-ltd-devops/issues/4)) | Esrom (`Gomida05`) | Completed; supporting screenshots and receiver review linked. |
+| Three served-page guidance checks ([#12](https://github.com/qbaman/evolving-ltd-devops/issues/12)) | Usman (`usmanfa1sal`) | Completed; Aman reviewed and merged [PR #15](https://github.com/qbaman/evolving-ltd-devops/pull/15). The separate verification dependency was waived at close-out. |
+| Independent missing-content failure/restoration report and technical review ([#13](https://github.com/qbaman/evolving-ltd-devops/issues/13)) | Titas (`Icarus505`) | Closed as **Not planned**; independent runs, report and review were not supplied. |
+| Timed final deployment and image-to-commit mapping ([#16](https://github.com/qbaman/evolving-ltd-devops/issues/16)) | Esrom (`Gomida05`) | Closed as **Not planned**; these checks remain unverified. |
 
-I reviewed and merged Usman's implementation in [PR #15](https://github.com/qbaman/evolving-ltd-devops/pull/15) on 5 December. Both jobs passed again on `main` in [run 47465154356](https://github.com/qbaman/evolving-ltd-devops/actions/runs/47465154356). Titas still needs to use his own branch to demonstrate a missing-guidance failure and a restored passing run, add `test-evidence.md`, and record his review of the implementation in [#13](https://github.com/qbaman/evolving-ltd-devops/issues/13). The final diff must retain the complete webpage. [#12](https://github.com/qbaman/evolving-ltd-devops/issues/12) remains open until its linked independent-verification checklist is complete.
+Both jobs passed on `main` after Usman's implementation in [run 47465154356](https://github.com/qbaman/evolving-ltd-devops/actions/runs/47465154356). This verifies the merged automated checks; it does not establish Titas's independent evidence task as completed.
 
-Esrom closed the original test-host deployment in [#3](https://github.com/qbaman/evolving-ltd-devops/issues/3). The separate timed deployment of the final reviewed page and the candidate/known-good image-to-commit mapping are tracked in [#16](https://github.com/qbaman/evolving-ltd-devops/issues/16). The 30 November live drill and the screenshots attached on 2 December remain linked in [#4](https://github.com/qbaman/evolving-ltd-devops/issues/4). [Evidence index and current limitations](checkpoint-2.md).
+The 30 November drill recorded an outage alert after **22 seconds** and Windows-verified recovery **2 minutes 54 seconds** after the operator-reported rollback start. [Esrom's screenshots](https://github.com/qbaman/evolving-ltd-devops/issues/4#issuecomment-7353024746) support the Terraform rollback, full retained/running image IDs and HTTP recovery. The full build-to-external-verification deployment duration was not measured, and the source Git commits for those two images were not established. These are separate from the successful rollback result.
+
+The [TO DO board](https://github.com/users/qbaman/projects/1/views/1) separates **Done** from **Not planned**. The dated [checkpoint notes and evidence index](checkpoint-2.md) retain the earlier plan; use this final status and the issue close-out comments for the outcome.
+
+Esrom's later [design refresh PR #17](https://github.com/qbaman/evolving-ltd-devops/pull/17) passed its checks but was closed without merging on 9 December. The refresh is not part of the current `main` page.
